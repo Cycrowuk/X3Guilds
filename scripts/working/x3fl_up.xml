@@ -4051,7 +4051,7 @@
 				<Argument pardef="STATIONSHIP" description="The second object"/>
 			</Arguments>
 		</Function>
-		<Function id="739" name="createShip" description="Creates a new ship">
+		<Function id="739" name="createShip" namespace="create" namespaceAlias="ship" description="Creates a new ship">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_SHIP</ReturnValue>
@@ -4133,7 +4133,7 @@
 				<Argument pardef="VALUE" description="The target to check"/>
 			</Arguments>
 		</Function>
-		<Function id="747" name="createStation" description="Creates a new station">
+		<Function id="747" name="createStation" namespace="create" namespaceAlias="station" description="Creates a new station">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_STATION</ReturnValue>
@@ -4146,7 +4146,7 @@
 				<Argument pardef="NUMBER" description="Z"/>
 			</Arguments>
 		</Function>
-		<Function id="748" name="createGate" description="Creates a new game">
+		<Function id="748" name="createGate" namespace="create" namespaceAlias="gate" description="Creates a new game">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4162,7 +4162,7 @@
 				<Argument pardef="NUMBER" description="Destination ID"/>
 			</Arguments>
 		</Function>
-		<Function id="749" name="createAsteroid" description="Creates a new Asteroid">
+		<Function id="749" name="createAsteroid" namespace="create" namespaceAlias="asteroid" description="Creates a new Asteroid">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4200,7 +4200,7 @@
 				<Argument pardef="WARE" description="The resource to add"/>
 			</Arguments>
 		</Function>
-		<Function id="753" name="createNebula" description="Create a nebula">
+		<Function id="753" name="createNebula" namespace="create" namespaceAlias="nebula" description="Create a nebula">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4212,7 +4212,7 @@
 				<Argument pardef="NUMBER" description="Z"/>
 			</Arguments>
 		</Function>
-		<Function id="754" name="createSun" description="Creates a Sun">
+		<Function id="754" name="createSun" namespace="create" namespaceAlias="sun" description="Creates a Sun">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4227,7 +4227,7 @@
 				<Argument pardef="NUMBER" description="Subtype"/>
 			</Arguments>
 		</Function>
-		<Function id="755" name="createPlanet" description="Creates a Planet">
+		<Function id="755" name="createPlanet" namespace="create" namespaceAlias="planet" description="Creates a Planet">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4239,7 +4239,7 @@
 				<Argument pardef="NUMBER" description="Z"/>
 			</Arguments>
 		</Function>
-		<Function id="756" name="createSpecial" description="Creates a special object">
+		<Function id="756" name="createSpecial" namespace="create" namespaceAlias="special" description="Creates a special object">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4355,7 +4355,7 @@
 				<Argument pardef="NUMBER" description="Z"/>
 			</Arguments>
 		</Function>
-		<Function id="776" name="createFlyingWare" description="Creates a floating crate">
+		<Function id="776" name="createFlyingWare" namespace="create" namespaceAlias="flyingWare" description="Creates a floating crate">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4586,7 +4586,7 @@
 				<Argument pardef="ARRAY" description="Position Array"/>
 			</Arguments>
 		</Function>
-		<Function id="799" name="createDebris" description="Creates a debris field for mining">
+		<Function id="799" name="createDebris" namespace="create" namespaceAlias="debris" description="Creates a debris field for mining">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_OBJECT</ReturnValue>
@@ -4600,7 +4600,7 @@
 				<Argument pardef="NUMBER" description="Z"/>
 			</Arguments>
 		</Function>
-		<Function id="800" name="getSectorByCoord" description="Gets a sector by its X/Y grid coordinates. Returns null if the sector has no owner (uninhabited/unknown).">
+		<Function id="800" name="getSectorByCoord" namespace="sector" namespaceAlias="get" description="Gets a sector by its X/Y grid coordinates. Returns null if the sector has no owner (uninhabited/unknown).">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>DATATYPE_SECTOR</ReturnValue>
@@ -5791,6 +5791,7 @@
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
+					<RefObjectType>DATATYPE_STATION</RefObjectType>
 				</RefObject>
 			</Arguments>
 			<Example>$ship->disableRebuild()</Example>
@@ -6881,7 +6882,7 @@
 			</Arguments>
 			<Example>$choice = customOptionMenu("Choose", "Select an action", $options)</Example>
 		</Function>
-		<Function id="1231" name="createPassengerInShip" description="Creates a passenger NPC inside the specified ship, with a name, race, and morale value. Returns the passenger object.">
+		<Function id="1231" name="createPassengerInShip" namespace="create" namespaceAlias="passenger" description="Creates a passenger NPC inside the specified ship, with a name, race, and morale value. Returns the passenger object.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
@@ -7278,7 +7279,7 @@
 			</Arguments>
 			<Example>if $ship->isInMineralScannerRange($asteroid) { ... }</Example>
 		</Function>
-		<Function id="1348" name="wingCreate" description="Creates a new wing with the specified name, owner race, and flags. Returns the wing handle.">
+		<Function id="1348" name="wingCreate" namespace="create" namespaceAlias="wing" description="Creates a new wing with the specified name, owner race, and flags. Returns the wing handle.">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>65559</ReturnValue>
@@ -7942,7 +7943,7 @@
 			</Arguments>
 			<Example>$vars = $ship->getLocalVarsStartingWith("my.var.")</Example>
 		</Function>
-		<Function id="1415" name="createArray" description="Creates a new array pre-populated with up to 5 values.">
+		<Function id="1415" name="createArray" namespace="array" namespaceAlias="create" description="Creates a new array pre-populated with up to 5 values.">
 			<Arguments allownull="true">
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_ARRAY</ReturnValue>
@@ -7989,7 +7990,7 @@
 			</Arguments>
 			<Example>$marine->marineTrain()</Example>
 		</Function>
-		<Function id="1420" name="marineCreate" description="Creates a new marine NPC on the ship with specified fighting, mechanics, hacking, and engineering skill levels.">
+		<Function id="1420" name="marineCreate" namespace="create" namespaceAlias="marine" description="Creates a new marine NPC on the ship with specified fighting, mechanics, hacking, and engineering skill levels.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
@@ -9764,7 +9765,7 @@
 			</Arguments>
 			<Example>removeScriptOptions("options.my.script")</Example>
 		</Function>
-		<Function id="1600" name="scriptExists" description="Returns true if a script with the specified name exists in the game's script directory.">
+		<Function id="1600" name="scriptExists" namespace="script" namespaceAlias="exists" description="Returns true if a script with the specified name exists in the game's script directory.">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>DATATYPE_INT</ReturnValue>
@@ -10118,7 +10119,7 @@
 			</Arguments>
 			<Example>$influence = diplomacyGetInfluence(RACE.Argon, RACE.Boron)</Example>
 		</Function>
-		<Function id="1637" name="diplomacyCreateAgent" namespace="diplomacy" namespaceAlias="createAgent" description="Creates a new diplomacy agent at the specified station for the given race. Returns the agent object.">
+		<Function id="1637" name="diplomacyCreateAgent" namespace="create" namespaceAlias="agent" description="Creates a new diplomacy agent at the specified station for the given race. Returns the agent object.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -12811,7 +12812,7 @@
 			</Arguments>
 			<Example>if raceIsCorporation(RACE.Player) { ... }</Example>
 		</Function>
-		<Function id="1894" name="getSectorCustomObjects" description="Gets an array of custom (scripted) objects in the sector, or 0 if none exist.">
+		<Function id="1894" name="getSectorCustomObjects" namespace="sector" namespaceAlias="customObjects" description="Gets an array of custom (scripted) objects in the sector, or 0 if none exist.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SECTOR</RefObjectType>
@@ -18524,7 +18525,7 @@
 		<Function id="2461" name="godGetProposedType" namespace="god" namespaceAlias="getProposedType" description="Gets the proposed station type ware for the GOD engine at the specified sector, race, and station type.">
 			<Arguments>
 				<ReturnValue type="return">
-					<ReturnValue>DATATYPE_WARE</ReturnValue>
+					<ReturnValue>DATATYPE_ARRAY</ReturnValue>
 				</ReturnValue>
 				<Argument pardef="VARSECTOR" description="Sector to check"/>
 				<Argument pardef="RACE" description="Race to check"/>
@@ -24106,19 +24107,19 @@
 				</ReturnValue>
 			</Arguments>
 		</Function>
-		<Function id="3134" name="clientIsLFLEnabled" description="Returns true if the Long-range FLy-to feature is currently enabled.">
+		<Function id="3134" name="clientIsLFLEnabled" namespace="client" namespaceAlias="isLFL" description="Returns true if the Long-range FLy-to feature is currently enabled.">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>DATATYPE_INT</ReturnValue>
 				</ReturnValue>
 			</Arguments>
 		</Function>
-		<Function id="3135" name="clientSetLFLEnabled" description="Enables or disables the Long-range FLy-to feature.">
+		<Function id="3135" name="clientSetLFLEnabled" namespace="client" namespaceAlias="setLFL" description="Enables or disables the Long-range FLy-to feature.">
 			<Arguments>
 				<Argument pardef="VARBOOLEAN" description="True to enable the LFL feature, false to disable"/>
 			</Arguments>
 		</Function>
-		<Function id="3136" name="clientGetLFLTarget" description="Gets the current Long-range FLy-to target object.">
+		<Function id="3136" name="clientGetLFLTarget" namespace="client" namespaceAlias="lflTarget" description="Gets the current Long-range FLy-to target object.">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>29</ReturnValue>
@@ -24236,14 +24237,14 @@
 				<Argument pardef="RACE" description="Race to check"/>
 			</Arguments>
 		</Function>
-		<Function id="3149" name="clientGetStartDay" description="Gets the in-game start day number configured for this game session.">
+		<Function id="3149" name="clientGetStartDay" namespace="client" namespaceAlias="startDay" description="Gets the in-game start day number configured for this game session.">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_INT</ReturnValue>
 				</ReturnValue>
 			</Arguments>
 		</Function>
-		<Function id="3150" name="clientSetStartDay" description="Sets the in-game start day number for this game session.">
+		<Function id="3150" name="clientSetStartDay" namespace="client" namespaceAlias="setStartDay" description="Sets the in-game start day number for this game session.">
 			<Arguments>
 				<Argument pardef="NUMBER" description="Start day number to set"/>
 			</Arguments>
@@ -25433,14 +25434,14 @@
 				<Argument pardef="VARBOOLEAN" description="True to prevent ejection, false to allow"/>
 			</Arguments>
 		</Function>
-		<Function id="3292" name="clientGetModNameDisplay" description="Gets the currently displayed mod name string shown in the HUD/title.">
+		<Function id="3292" name="clientGetModNameDisplay" namespace="client" namespaceAlias="modName" description="Gets the currently displayed mod name string shown in the HUD/title.">
 			<Arguments>
 				<ReturnValue type="if">
 					<ReturnValue>DATATYPE_STRING</ReturnValue>
 				</ReturnValue>
 			</Arguments>
 		</Function>
-		<Function id="3293" name="clientSetModNameDisplay" description="Sets the mod name string to display in the HUD/title bar.">
+		<Function id="3293" name="clientSetModNameDisplay"  namespace="client" namespaceAlias="setModName" description="Sets the mod name string to display in the HUD/title bar.">
 			<Arguments>
 				<Argument pardef="11" description="Mod name string to display"/>
 			</Arguments>
@@ -25995,171 +25996,171 @@
 		<Race id="30" code="Corporation2" name="Spare Corporation 2" description=""/>
 	</Races>
 	<CustomEntries>
-		<CustomEntry name="CarrierRole" description="Carrier Role data type values" datatype="DATATYPE_CARRIERROLE" isstring="true">
-			<Entry code="Role.Fighter" id="fighter" description="Carrier role for fighter"/>
-			<Entry code="Role.Defender" id="defender" description="Carrier role for defending ships"/>
-			<Entry code="Role.Supplier" id="supplier" description="Carrier role for supplying ships"/>
-			<Entry code="Role.Buyer" id="buyer" description="Carrier role for buying ships"/>
-			<Entry code="Role.Drone" id="drone" description="A drone for a drone carrier"/>
+		<CustomEntry name="CarrierRole" namespace="role" description="Carrier Role data type values" datatype="DATATYPE_CARRIERROLE" isstring="true">
+			<Entry code="Role.Fighter" id="fighter" namespaceAlias="fighter" description="Carrier role for fighter"/>
+			<Entry code="Role.Defender" id="defender" namespaceAlias="defender" description="Carrier role for defending ships"/>
+			<Entry code="Role.Supplier" id="supplier" namespaceAlias="supplier" description="Carrier role for supplying ships"/>
+			<Entry code="Role.Buyer" id="buyer" namespaceAlias="buyer" description="Carrier role for buying ships"/>
+			<Entry code="Role.Drone" id="drone" namespaceAlias="drone" description="A drone for a drone carrier"/>
 		</CustomEntry>
-		<CustomEntry name="StationSerial" description="Serial names for factories" datatype="DATATYPE_STATIONSERIAL">
-			<Entry code="Serial.Alpha" id="0"/>
-			<Entry code="Serial.Beta" id="1"/>
-			<Entry code="Serial.Gamma" id="2"/>
-			<Entry code="Serial.Delta" id="3"/>
-			<Entry code="Serial.Epslion" id="4"/>
-			<Entry code="Serial.Zeta" id="5"/>
-			<Entry code="Serial.Eta" id="6"/>
-			<Entry code="Serial.Theta" id="7"/>
-			<Entry code="Serial.Iota" id="8"/>
-			<Entry code="Serial.Kappa" id="9"/>
-			<Entry code="Serial.Lambda" id="10"/>
-			<Entry code="Serial.Mu" id="11"/>
-			<Entry code="Serial.Nu" id="12"/>
-			<Entry code="Serial.Xi" id="13"/>
-			<Entry code="Serial.Omicron" id="14"/>
-			<Entry code="Serial.Pi" id="15"/>
-			<Entry code="Serial.Rho" id="16"/>
-			<Entry code="Serial.Sigma" id="17"/>
-			<Entry code="Serial.Tau" id="18"/>
-			<Entry code="Serial.Upsilon" id="19"/>
-			<Entry code="Serial.Phi" id="20"/>
-			<Entry code="Serial.Chi" id="21"/>
-			<Entry code="Serial.Psi" id="22"/>
-			<Entry code="Serial.Omega" id="23"/>
+		<CustomEntry name="StationSerial" namespace="serial" description="Serial names for factories" datatype="DATATYPE_STATIONSERIAL">
+			<Entry code="Serial.Alpha" id="0" namespaceAlias="alpha" />
+			<Entry code="Serial.Beta" id="1" namespaceAlias="beta" />
+			<Entry code="Serial.Gamma" id="2" namespaceAlias="gamma" />
+			<Entry code="Serial.Delta" id="3" namespaceAlias="delta" />
+			<Entry code="Serial.Epsilon" id="4" namespaceAlias="epsilon" />
+			<Entry code="Serial.Zeta" id="5" namespaceAlias="zeta" />
+			<Entry code="Serial.Eta" id="6" namespaceAlias="eta" />
+			<Entry code="Serial.Theta" id="7" namespaceAlias="theta" />
+			<Entry code="Serial.Iota" id="8" namespaceAlias="iota" />
+			<Entry code="Serial.Kappa" id="9" namespaceAlias="kappa" />
+			<Entry code="Serial.Lambda" id="10" namespaceAlias="lambda" />
+			<Entry code="Serial.Mu" id="11" namespaceAlias="mu" />
+			<Entry code="Serial.Nu" id="12" namespaceAlias="nu" />
+			<Entry code="Serial.Xi" id="13" namespaceAlias="xi" />
+			<Entry code="Serial.Omicron" id="14" namespaceAlias="omicron" />
+			<Entry code="Serial.Pi" id="15" namespaceAlias="pi" />
+			<Entry code="Serial.Rho" id="16" namespaceAlias="rho" />
+			<Entry code="Serial.Sigma" id="17" namespaceAlias="sigma" />
+			<Entry code="Serial.Tau" id="18" namespaceAlias="tau" />
+			<Entry code="Serial.Upsilon" id="19" namespaceAlias="upsilon" />
+			<Entry code="Serial.Phi" id="20" namespaceAlias="phi" />
+			<Entry code="Serial.Chi" id="21" namespaceAlias="chi" />
+			<Entry code="Serial.Psi" id="22" namespaceAlias="psi" />
+			<Entry code="Serial.Omega" id="23" namespaceAlias="omega" />
 		</CustomEntry>
-		<CustomEntry name="ObjectClasses" description="Class objects" datatype="DATATYPE_OBJCLASS">
-			<Entry code="OBJ_SHIP" id="2004"/>
-			<Entry code="OBJ_SHIP_MOVEABLE" id="2134"/>
-			<Entry code="OBJ_SHIP_STATIONARY" id="2135"/>
-			<Entry code="OBJ_SHIP_SPECIAL" id="2136"/>
-			<Entry code="OBJ_SHIP_LITTLE" id="2133"/>
-			<Entry code="OBJ_SHIP_FREIGHTER" id="2038"/>
-			<Entry code="OBJ_SHIP_TS" id="2031"/>
-			<Entry code="OBJ_SHIP_TS_PIRATE" id="2035"/>
-			<Entry code="OBJ_SHIP_TM" id="2141"/>
-			<Entry code="OBJ_SHIP_TP" id="2030"/>
-			<Entry code="OBJ_SHIP_TL" id="2032"/>
-			<Entry code="OBJ_SHIP_FIGHTER" id="2034"/>
-			<Entry code="OBJ_SHIP_M5" id="2025"/>
-			<Entry code="OBJ_SHIP_M4" id="2024"/>
-			<Entry code="OBJ_SHIP_M3" id="2023"/>
-			<Entry code="OBJ_SHIP_KHAAKCLUSTER" id="2131"/>
-			<Entry code="OBJ_SHIP_GONER" id="2039"/>
-			<Entry code="OBJ_SHIP_BIG" id="2073"/>
-			<Entry code="OBJ_SHIP_HUGE" id="2019"/>
-			<Entry code="OBJ_SHIP_CARRIER" id="2033"/>
-			<Entry code="OBJ_SHIP_M7" id="2027"/>
-			<Entry code="OBJ_SHIP_M8" id="2142"/>
-			<Entry code="OBJ_SHIP_M6" id="2026"/>
-			<Entry code="OBJ_SHIP_M2" id="2022"/>
-			<Entry code="OBJ_SHIP_M1" id="2021"/>
-			<Entry code="OBJ_SHIP_M0" id="2020"/>
-			<Entry code="OBJ_SATELLITE" id="2065"/>
-			<Entry code="OBJ_SATELLITE2" id="2080"/>
-			<Entry code="OBJ_SATELLITECLASS" id="2079"/>
-			<Entry code="OBJ_BEACON" id="2060"/>
-			<Entry code="OBJ_JUMPBEACON" id="2062"/>
-			<Entry code="OBJ_ORBITALLASER" id="2011"/>
-			<Entry code="OBJ_ORBITALLASER2" id="2149"/>
-			<Entry code="OBJ_MINE" id="2066"/>
-			<Entry code="OBJ_MINE2" id="2143"/>
-			<Entry code="OBJ_MINE3" id="2144"/>
-			<Entry code="OBJ_MINETR" id="2145"/>
-			<Entry code="OBJ_FIGHTDRONE" id="2067"/>
-			<Entry code="OBJ_FIGHTDRONE2" id="2146"/>
-			<Entry code="OBJ_FIGHTDRONEUSC" id="2147"/>
-			<Entry code="OBJ_FREIGHTDRONE" id="2092"/>
-			<Entry code="OBJ_RECONDRONE" id="2150"/>
-			<Entry code="OBJ_SHIP_DRONE" id="2061"/>
-			<Entry code="OBJ_SHIP_UFO" id="2028"/>
-			<Entry code="OBJ_SHIP_ASTRONAUT" id="2064"/>
-			<Entry code="OBJ_STATION" id="2016"/>
-			<Entry code="OBJ_DOCK" id="2007"/>
-			<Entry code="OBJ_DOCK_TRADE" id="2074"/>
-			<Entry code="OBJ_DOCK_EQUIP" id="2075"/>
-			<Entry code="OBJ_DOCK_GONER" id="2042"/>
-			<Entry code="OBJ_DOCK_PIRATE" id="2076"/>
-			<Entry code="OBJ_DOCK_KHAAK" id="2078"/>
-			<Entry code="OBJ_DOCK_EXCHANGE" id="2148"/>
-			<Entry code="OBJ_FACTORY" id="2006"/>
-			<Entry code="OBJ_FACTORY_SHIP" id="2037"/>
-			<Entry code="OBJ_FACTORY_SMALLSHIP" id="2081"/>
-			<Entry code="OBJ_FACTORY_BIGSHIP" id="2082"/>
-			<Entry code="OBJ_FACTORY_COMPLEX" id="2044"/>
-			<Entry code="OBJ_HEADQUARTERS" id="2046"/>
-			<Entry code="OBJ_SECTOR" id="2001"/>
-			<Entry code="OBJ_GATE" id="2014"/>
-			<Entry code="OBJ_ASTEROID" id="2012"/>
-			<Entry code="OBJ_SPACEFLY" id="2070"/>
-			<Entry code="OBJ_FLYING_WARE" id="2084"/>
-			<Entry code="OBJ_DEBRIS" id="1650"/>
-			<Entry code="OBJ_WRECK" id="1652"/>
-			<Entry code="OBJ_AGENT" id="9002"/>
-			<Entry code="OBJ_RELAYBEACON" id="2063"/>
-			<Entry code="OBJ_SHIP_SPECIALDRONE" id="2151"/>
-			<Entry code="OBJ_SHIP_DRONECARRIER" id="2152"/>
-			<Entry code="OBJ_SHIP_MISSILE_FRIGATE" id="2153"/>
-			<Entry code="OBJ_MISSILE" id="2085"/>
-			<Entry code="OBJ_SHIP_SPEAKER" id="1700"/>
+		<CustomEntry name="ObjectClasses" namespace="classes" description="Class objects" datatype="DATATYPE_OBJCLASS">
+			<Entry code="OBJ_SHIP" id="2004" namespaceAlias="ship" />
+			<Entry code="OBJ_SHIP_MOVEABLE" id="2134" namespaceAlias="movableShip" />
+			<Entry code="OBJ_SHIP_STATIONARY" id="2135" namespaceAlias="stationaryShip" />
+			<Entry code="OBJ_SHIP_SPECIAL" id="2136" namespaceAlias="specialShip" />
+			<Entry code="OBJ_SHIP_LITTLE" id="2133" namespaceAlias="lightShip" />
+			<Entry code="OBJ_SHIP_FREIGHTER" id="2038" namespaceAlias="freighter" />
+			<Entry code="OBJ_SHIP_TS" id="2031" namespaceAlias="ts" />
+			<Entry code="OBJ_SHIP_TS_PIRATE" id="2035" namespaceAlias="pirateTS" />
+			<Entry code="OBJ_SHIP_TM" id="2141" namespaceAlias="tm" />
+			<Entry code="OBJ_SHIP_TP" id="2030" namespaceAlias="tp" />
+			<Entry code="OBJ_SHIP_TL" id="2032" namespaceAlias="tl" />
+			<Entry code="OBJ_SHIP_FIGHTER" id="2034" namespaceAlias="fighter" />
+			<Entry code="OBJ_SHIP_M5" id="2025" namespaceAlias="m5" />
+			<Entry code="OBJ_SHIP_M4" id="2024" namespaceAlias="m4" />
+			<Entry code="OBJ_SHIP_M3" id="2023" namespaceAlias="m3" />
+			<Entry code="OBJ_SHIP_KHAAKCLUSTER" id="2131" namespaceAlias="khaakCluster" />
+			<Entry code="OBJ_SHIP_GONER" id="2039" namespaceAlias="gonerShip" />
+			<Entry code="OBJ_SHIP_BIG" id="2073" namespaceAlias="bigShip" />
+			<Entry code="OBJ_SHIP_HUGE" id="2019" namespaceAlias="hugeShip" />
+			<Entry code="OBJ_SHIP_CARRIER" id="2033" namespaceAlias="carrier" />
+			<Entry code="OBJ_SHIP_M7" id="2027" namespaceAlias="m7" />
+			<Entry code="OBJ_SHIP_M8" id="2142" namespaceAlias="m8" />
+			<Entry code="OBJ_SHIP_M6" id="2026" namespaceAlias="m6" />
+			<Entry code="OBJ_SHIP_M2" id="2022" namespaceAlias="m2" />
+			<Entry code="OBJ_SHIP_M1" id="2021" namespaceAlias="m1" />
+			<Entry code="OBJ_SHIP_M0" id="2020" namespaceAlias="m0" />
+			<Entry code="OBJ_SATELLITE" id="2065" namespaceAlias="satellite" />
+			<Entry code="OBJ_SATELLITE2" id="2080" namespaceAlias="satellite2" />
+			<Entry code="OBJ_SATELLITECLASS" id="2079" namespaceAlias="satelliteClass" />
+			<Entry code="OBJ_BEACON" id="2060" namespaceAlias="beacon" />
+			<Entry code="OBJ_JUMPBEACON" id="2062" namespaceAlias="jumpbeacon" />
+			<Entry code="OBJ_ORBITALLASER" id="2011" namespaceAlias="orbitalLaser" />
+			<Entry code="OBJ_ORBITALLASER2" id="2149" namespaceAlias="orbitalLaser2" />
+			<Entry code="OBJ_MINE" id="2066" namespaceAlias="mine" />
+			<Entry code="OBJ_MINE2" id="2143" namespaceAlias="mine2" />
+			<Entry code="OBJ_MINE3" id="2144" namespaceAlias="mine3" />
+			<Entry code="OBJ_MINETR" id="2145" namespaceAlias="mineTerran" />
+			<Entry code="OBJ_FIGHTDRONE" id="2067" namespaceAlias="fightDrone" />
+			<Entry code="OBJ_FIGHTDRONE2" id="2146" namespaceAlias="fightDrone2" />
+			<Entry code="OBJ_FIGHTDRONEUSC" id="2147" namespaceAlias="fightDroneUSC" />
+			<Entry code="OBJ_FREIGHTDRONE" id="2092" namespaceAlias="freightDrone" />
+			<Entry code="OBJ_RECONDRONE" id="2150" namespaceAlias="reconDrone" />
+			<Entry code="OBJ_SHIP_DRONE" id="2061" namespaceAlias="drone" />
+			<Entry code="OBJ_SHIP_UFO" id="2028" namespaceAlias="ufo" />
+			<Entry code="OBJ_SHIP_ASTRONAUT" id="2064" namespaceAlias="astronaut" />
+			<Entry code="OBJ_STATION" id="2016" namespaceAlias="station" />
+			<Entry code="OBJ_DOCK" id="2007" namespaceAlias="dock" />
+			<Entry code="OBJ_DOCK_TRADE" id="2074" namespaceAlias="tradeDock" />
+			<Entry code="OBJ_DOCK_EQUIP" id="2075" namespaceAlias="equipDock" />
+			<Entry code="OBJ_DOCK_GONER" id="2042" namespaceAlias="gonerDock" />
+			<Entry code="OBJ_DOCK_PIRATE" id="2076" namespaceAlias="pirateDock" />
+			<Entry code="OBJ_DOCK_KHAAK" id="2078" namespaceAlias="khaakDock" />
+			<Entry code="OBJ_DOCK_EXCHANGE" id="2148" namespaceAlias="exchangeDock" />
+			<Entry code="OBJ_FACTORY" id="2006" namespaceAlias="factory" />
+			<Entry code="OBJ_FACTORY_SHIP" id="2037"  namespaceAlias="shipyard" />
+			<Entry code="OBJ_FACTORY_SMALLSHIP" id="2081"  namespaceAlias="smallShipyard" />
+			<Entry code="OBJ_FACTORY_BIGSHIP" id="2082" namespaceAlias="bigShipyard" />
+			<Entry code="OBJ_FACTORY_COMPLEX" id="2044" namespaceAlias="complex" />
+			<Entry code="OBJ_HEADQUARTERS" id="2046" namespaceAlias="hq" />
+			<Entry code="OBJ_SECTOR" id="2001" namespaceAlias="sector" />
+			<Entry code="OBJ_GATE" id="2014" namespaceAlias="gate" />
+			<Entry code="OBJ_ASTEROID" id="2012" namespaceAlias="asteroid" />
+			<Entry code="OBJ_SPACEFLY" id="2070" namespaceAlias="spacefly" />
+			<Entry code="OBJ_FLYING_WARE" id="2084" namespaceAlias="flyingWare" />
+			<Entry code="OBJ_DEBRIS" id="1650" namespaceAlias="debris" />
+			<Entry code="OBJ_WRECK" id="1652" namespaceAlias="wreck" />
+			<Entry code="OBJ_AGENT" id="9002" namespaceAlias="agent" />
+			<Entry code="OBJ_RELAYBEACON" id="2063" namespaceAlias="relayBeacon" />
+			<Entry code="OBJ_SHIP_SPECIALDRONE" id="2151" namespaceAlias="specialDrone" />
+			<Entry code="OBJ_SHIP_DRONECARRIER" id="2152" namespaceAlias="droneCarrier" />
+			<Entry code="OBJ_SHIP_MISSILE_FRIGATE" id="2153" namespaceAlias="missileFrigate" />
+			<Entry code="OBJ_MISSILE" id="2085" namespaceAlias="missile" />
+			<Entry code="OBJ_SHIP_SPEAKER" id="1700" namespaceAlias="actor" />
 		</CustomEntry>
-		<CustomEntry name="TC" description="Transport Class" datatype="DATATYPE_TC">
-			<Entry code="TC.Tiny" id="0"/>
-			<Entry code="TC.Small" id="1"/>
-			<Entry code="TC.Medium" id="2"/>
-			<Entry code="TC.Large" id="3"/>
-			<Entry code="TC.ExtraLarge" id="4"/>
-			<Entry code="TC.Station" id="5"/>
+		<CustomEntry name="TC" namespace="tc" description="Transport Class" datatype="DATATYPE_TC">
+			<Entry code="TC.Tiny" namespaceAlias="tiny" id="0"/>
+			<Entry code="TC.Small" namespaceAlias="small" id="1"/>
+			<Entry code="TC.Medium" namespaceAlias="medium" id="2"/>
+			<Entry code="TC.Large" namespaceAlias="large" id="3"/>
+			<Entry code="TC.ExtraLarge" namespaceAlias="xl" id="4"/>
+			<Entry code="TC.Station" namespaceAlias="station" id="5"/>
 		</CustomEntry>
-		<CustomEntry name="Relation" description="Relations" datatype="DATATYPE_RELATION">
-			<Entry code="Relation.Foe" id="-1"/>
-			<Entry code="Relation.Neutral" id="0"/>
-			<Entry code="Relation.Friend" id="1"/>
+		<CustomEntry name="Relation" namespace="relation" description="Relations" datatype="DATATYPE_RELATION">
+			<Entry code="Relation.Foe" namespaceAlias="foe" id="-1"/>
+			<Entry code="Relation.Neutral" namespaceAlias="neutral" id="0"/>
+			<Entry code="Relation.Friend" namespaceAlias="friend" id="1"/>
 		</CustomEntry>
-		<CustomEntry name="FlRet" decription="Flight Return Codes" datatype="DATATYPE_FLRET">
-			<Entry code="FLRET_INVALIDPARMS" id="0"/>
-			<Entry code="FLRET_DESTROYED" id="1"/>
-			<Entry code="FLRET_LANDED" id="2"/>
-			<Entry code="FLRET_WARPED" id="3"/>
-			<Entry code="FLRET_NOCOMMANDS" id="4"/>
-			<Entry code="FLRET_IMMEDIATE" id="5"/>
-			<Entry code="FLRET_ERROR" id="6"/>
-			<Entry code="FLRET_INTERRUPTED" id="7"/>
-			<Entry code="FLRET_BREAK" id="8"/>
-			<Entry code="FLRET_FIREFREE" id="9"/>
-			<Entry code="FLRET_TARGETREACHED" id="10"/>
-			<Entry code="FLRET_NEXTFLIGHTSTEP" id="11"/>
-			<Entry code="FLRET_TIMEOUT" id="12"/>
-			<Entry code="FLRET_NOPATH" id="13"/>
-			<Entry code="FLRET_OK" id="14"/>
-			<Entry code="FLRET_NOCARGO" id="15"/>
-			<Entry code="FLRET_CANTDOCK" id="16"/>
+		<CustomEntry name="FlRet" namespace="flret" decription="Flight Return Codes" datatype="DATATYPE_FLRET">
+			<Entry code="FLRET_INVALIDPARMS" namespaceAlias="invalidParams" id="0"/>
+			<Entry code="FLRET_DESTROYED" namespaceAlias="destroyed" id="1"/>
+			<Entry code="FLRET_LANDED" namespaceAlias="landed" id="2"/>
+			<Entry code="FLRET_WARPED" namespaceAlias="warped" id="3"/>
+			<Entry code="FLRET_NOCOMMANDS" namespaceAlias="nocommands" id="4"/>
+			<Entry code="FLRET_IMMEDIATE" namespaceAlias="immediate" id="5"/>
+			<Entry code="FLRET_ERROR" namespaceAlias="error" id="6"/>
+			<Entry code="FLRET_INTERRUPTED" namespaceAlias="interrupted" id="7"/>
+			<Entry code="FLRET_BREAK" namespaceAlias="break" id="8"/>
+			<Entry code="FLRET_FIREFREE" namespaceAlias="firefree" id="9"/>
+			<Entry code="FLRET_TARGETREACHED" namespaceAlias="targetreacjed" id="10"/>
+			<Entry code="FLRET_NEXTFLIGHTSTEP" namespaceAlias="nextflightstep" id="11"/>
+			<Entry code="FLRET_TIMEOUT" namespaceAlias="timeout" id="12"/>
+			<Entry code="FLRET_NOPATH" namespaceAlias="nopath" id="13"/>
+			<Entry code="FLRET_OK" namespaceAlias="ok" id="14"/>
+			<Entry code="FLRET_NOCARGO" namespaceAlias="nocargo" id="15"/>
+			<Entry code="FLRET_CANTDOCK" namespaceAlias="cantdock" id="16"/>
 		</CustomEntry>
-		<CustomEntry name="LoadoutRet" description="Loadout Return Codes" datatype="DATATYPE_LOADOUTRET">
-			<Entry code="LOADOUTRET_NONE" id="0"/>
-			<Entry code="LOADOUTRET_OBJECT" id="1"/>
-			<Entry code="LOADOUTRET_TYPE" id="2"/>
-			<Entry code="LOADOUTRET_WARES" id="3"/>
-			<Entry code="LOADOUTRET_SPACE" id="4"/>
-			<Entry code="LOADOUTRET_MONEY" id="5"/>
-			<Entry code="LOADOUTRET_NOTDOCKED" id="6"/>
+		<CustomEntry name="LoadoutRet" namespace="loadoutRet" description="Loadout Return Codes" datatype="DATATYPE_LOADOUTRET">
+			<Entry code="LOADOUTRET_NONE" namespaceAlias="none" id="0"/>
+			<Entry code="LOADOUTRET_OBJECT" namespaceAlias="object" id="1"/>
+			<Entry code="LOADOUTRET_TYPE" namespaceAlias="type" id="2"/>
+			<Entry code="LOADOUTRET_WARES" namespaceAlias="wares" id="3"/>
+			<Entry code="LOADOUTRET_SPACE" namespaceAlias="space" id="4"/>
+			<Entry code="LOADOUTRET_MONEY" namespaceAlias="money" id="5"/>
+			<Entry code="LOADOUTRET_NOTDOCKED" namespaceAlias="notdocked" id="6"/>
 		</CustomEntry>
-		<CustomEntry name="CommandMenu" description="Command menu items" datatype="DATATYPE_COMMANDMENU">
-			<Entry code="CmdMenu.Nav" id="0"/>
-			<Entry code="CmdMenu.Fight" id="1"/>
-			<Entry code="CmdMenu.Trade" id="2"/>
-			<Entry code="CmdMenu.Special" id="3"/>
-			<Entry code="CmdMenu.Piracy" id="4"/>
-			<Entry code="CmdMenu.Custom" id="5"/>
-			<Entry code="CmdMenu.General" id="6"/>
-			<Entry code="CmdMenu.Turret" id="7"/>
-			<Entry code="CmdMenu.Station" id="8"/>
-			<Entry code="CmdMenu.Ship" id="9"/>
-			<Entry code="CmdMenu.Fleet" id="10"/>
-			<Entry code="CmdMenu.Carrier" id="11"/>
-			<Entry code="CmdMenu.DC" id="12"/>
+		<CustomEntry name="CommandMenu" namespace="CmdMenu" description="Command menu items" datatype="DATATYPE_COMMANDMENU">
+			<Entry code="CmdMenu.Nav" namespaceAlias="nav" id="0"/>
+			<Entry code="CmdMenu.Fight" namespaceAlias="fight" id="1"/>
+			<Entry code="CmdMenu.Trade" namespaceAlias="trade" id="2"/>
+			<Entry code="CmdMenu.Special" namespaceAlias="special" id="3"/>
+			<Entry code="CmdMenu.Piracy" namespaceAlias="piracy" id="4"/>
+			<Entry code="CmdMenu.Custom" namespaceAlias="custom" id="5"/>
+			<Entry code="CmdMenu.General" namespaceAlias="general" id="6"/>
+			<Entry code="CmdMenu.Turret" namespaceAlias="turret" id="7"/>
+			<Entry code="CmdMenu.Station" namespaceAlias="station" id="8"/>
+			<Entry code="CmdMenu.Ship" namespaceAlias="ship" id="9"/>
+			<Entry code="CmdMenu.Fleet" namespaceAlias="fleet" id="10"/>
+			<Entry code="CmdMenu.Carrier" namespaceAlias="carrier" id="11"/>
+			<Entry code="CmdMenu.DC" namespaceAlias="dc" id="12"/>
 		</CustomEntry>
-		<CustomEntry name="GSubType" description="Galaxy Sub Types" datatype="DATATYPE_GSUBTYPE">
+		<CustomEntry name="GSubType" namespace="gstype" description="Galaxy Sub Types" datatype="DATATYPE_GSUBTYPE">
 			<Entry code="SG_SH_TL" id="458752"/>
 			<Entry code="SG_SH_TS" id="458753"/>
 			<Entry code="SG_SH_M0" id="458754"/>
@@ -26242,28 +26243,28 @@
 			<Entry code="SG_MISSILE_COUNTER" id="655375"/>
 			<Entry code="SG_MISSILE_DISRUPTER" id="655376"/>
 		</CustomEntry>
-		<CustomEntry name="Maintype" description="Main types" datatype="DATATYPE_MAINTYPE">
-			<Entry code="SSTYPE_BULLET" id="0"/>
-			<Entry code="SSTYPE_SPACE" id="1"/>
-			<Entry code="SSTYPE_BACKGROUND" id="2"/>
-			<Entry code="SSTYPE_SUN" id="3"/>
-			<Entry code="SSTYPE_PLANET" id="4"/>
-			<Entry code="SSTYPE_DOCK" id="5"/>
-			<Entry code="SSTYPE_FACTORY" id="6"/>
-			<Entry code="SSTYPE_SHIP" id="7"/>
-			<Entry code="SSTYPE_LASER" id="8"/>
-			<Entry code="SSTYPE_SHIELD" id="9"/>
-			<Entry code="SSTYPE_MISSILE" id="10"/>
-			<Entry code="SSTYPE_W_ENERGY" id="11"/>
-			<Entry code="SSTYPE_W_NATURAL" id="12"/>
-			<Entry code="SSTYPE_W_BIO" id="13"/>
-			<Entry code="SSTYPE_W_FOOD" id="14"/>
-			<Entry code="SSTYPE_W_MINERALS" id="15"/>
-			<Entry code="SSTYPE_W_TECH" id="16"/>
-			<Entry code="SSTYPE_ASTEROID" id="17"/>
-			<Entry code="SSTYPE_WARPGATE" id="18"/>
-			<Entry code="SSTYPE_SPECIAL" id="20"/>
-			<Entry code="SSTYPE_NEBULA" id="21"/>
+		<CustomEntry name="Maintype" namespace="maintype" description="Main types" datatype="DATATYPE_MAINTYPE">
+			<Entry code="SSTYPE_BULLET" namespaceAlias="BULLET" id="0"/>
+			<Entry code="SSTYPE_SPACE" namespaceAlias="SPACE" id="1"/>
+			<Entry code="SSTYPE_BACKGROUND" namespaceAlias="BACKGROUN" id="2"/>
+			<Entry code="SSTYPE_SUN" namespaceAlias="SUN" id="3"/>
+			<Entry code="SSTYPE_PLANET" namespaceAlias="PLANET" id="4"/>
+			<Entry code="SSTYPE_DOCK" namespaceAlias="DOCK" id="5"/>
+			<Entry code="SSTYPE_FACTORY" namespaceAlias="FACTORY" id="6"/>
+			<Entry code="SSTYPE_SHIP" namespaceAlias="SHIP" id="7"/>
+			<Entry code="SSTYPE_LASER" namespaceAlias="LASER" id="8"/>
+			<Entry code="SSTYPE_SHIELD" namespaceAlias="SHIELD" id="9"/>
+			<Entry code="SSTYPE_MISSILE" namespaceAlias="MISSILE" id="10"/>
+			<Entry code="SSTYPE_W_ENERGY" namespaceAlias="W_ENERGY" id="11"/>
+			<Entry code="SSTYPE_W_NATURAL" namespaceAlias="W_NATURAL" id="12"/>
+			<Entry code="SSTYPE_W_BIO" namespaceAlias="W_BIO" id="13"/>
+			<Entry code="SSTYPE_W_FOOD" namespaceAlias="W_FOOD" id="14"/>
+			<Entry code="SSTYPE_W_MINERALS" namespaceAlias="W_MINERALS" id="15"/>
+			<Entry code="SSTYPE_W_TECH" namespaceAlias="W_TECH" id="16"/>
+			<Entry code="SSTYPE_ASTEROID" namespaceAlias="ASTEROID" id="17"/>
+			<Entry code="SSTYPE_WARPGATE" namespaceAlias="GATE" id="18"/>
+			<Entry code="SSTYPE_SPECIAL" namespaceAlias="SPECIAL" id="20"/>
+			<Entry code="SSTYPE_NEBULA" namespaceAlias="NEBULA" id="21"/>
 		</CustomEntry>
 	</CustomEntries>
 </XScript>
