@@ -17,7 +17,7 @@ set "DATA_FILE="
 set "OUTPUT_DIR="
 
 :: ── Source directory ──────────────────────────────────────────
-set "SCRIPT_DIR=%~dp0"
+set "SCRIPT_DIR=%~dp0\src"
 if not "%~1"=="" set "SCRIPT_DIR=%~1"
 if not "%~2"=="" set "OUTPUT_DIR=%~2"
 
@@ -49,6 +49,10 @@ exit /b 1
 :: ── Auto-detect data file ─────────────────────────────────────
 if not "%DATA_FILE%"=="" goto data_found
 
+if exist "%~dp0XScript_X3FL_Guilds.dat" (
+    set "DATA_FILE=%~dp0XScript_X3FL_Guilds.dat"
+    goto data_found
+)
 if exist "%~dp0x3fl.dat" (
     set "DATA_FILE=%~dp0x3fl.dat"
     goto data_found
@@ -113,7 +117,7 @@ for %%F in ("%SCRIPT_DIR%\*.xs") do (
     )
 
     echo Compiling: %%~nxF
-    "%COMPILER%" --load_data "%DATA_FILE%" --compile "%%F" --out "!OUTPUT!"
+    "%COMPILER%" --load_data "%DATA_FILE%" --compile "%%F" --out "!OUTPUT!" --scan_scripts
 
     if !errorlevel!==0 (
         set /a SUCCESS+=1

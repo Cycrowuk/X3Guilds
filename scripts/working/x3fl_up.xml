@@ -11189,14 +11189,14 @@
 				<ObjectType name="size" datatype="DATATYPE_TABLE"/>
 			</ObjectTypes>
 		</Function>
-		<Function id="1735" name="tableRemove" description="Removes the entry with the specified key from the table.">
+		<Function id="1735" name="tableRemove" namespace="table" namespaceAlias="remove" description="Removes the entry with the specified key from the table.">
 			<Arguments>
 				<Argument pardef="74" description="Table to remove from"/>
 				<Argument pardef="VALUE" description="Key to remove"/>
 			</Arguments>
 			<Example>tableRemove($table, "myKey")</Example>
 		</Function>
-		<Function id="1736" name="tableKeys" description="Gets an array of all keys in the table, or 0 if the table is empty.">
+		<Function id="1736" name="tableKeys" namespace="table" namespaceAlias="keys" description="Gets an array of all keys in the table, or 0 if the table is empty.">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>0</ReturnValue>
@@ -11215,7 +11215,7 @@
 				<ObjectType name="clear" datatype="DATATYPE_TABLE"/>
 			</ObjectTypes>
 		</Function>
-		<Function id="1738" name="tableClone" description="Creates a shallow copy of the table and returns the new table.">
+		<Function id="1738" name="tableClone" namespace="table" namespaceAlias="clone" description="Creates a shallow copy of the table and returns the new table.">
 			<Arguments>
 				<ReturnValue type="return">
 					<ReturnValue>29</ReturnValue>
@@ -11224,7 +11224,7 @@
 			</Arguments>
 			<Example>$clone = tableClone($table)</Example>
 		</Function>
-		<Function id="1739" name="tableNext" description="Gets the next key after the specified key in the table, for iterating all entries. Returns 0 when done.">
+		<Function id="1739" name="tableNext" namespace="table" namespaceAlias="next" description="Gets the next key after the specified key in the table, for iterating all entries. Returns 0 when done.">
 			<Arguments>
 				<ReturnValue type="if">
 				</ReturnValue>
@@ -11233,7 +11233,7 @@
 			</Arguments>
 			<Example>$nextKey = tableNext($table, $currentKey)</Example>
 		</Function>
-		<Function id="1740" name="loadMarine" description="Loads a marine onto this ship. Returns 1 on success, 0 if no space.">
+		<Function id="1740" name="loadMarine" namespace="marine" namespaceAlias="load" description="Loads a marine onto this ship. Returns 1 on success, 0 if no space.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
@@ -11245,7 +11245,7 @@
 			</Arguments>
 			<Example>$result = $ship->loadMarine($marine)</Example>
 		</Function>
-		<Function id="1741" name="unloadMarine" description="Unloads a marine from this ship. Returns 1 on success, 0 on failure.">
+		<Function id="1741" name="unloadMarine" namespace="marine" namespaceAlias="unload" description="Unloads a marine from this ship. Returns 1 on success, 0 on failure.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
@@ -11257,7 +11257,7 @@
 			</Arguments>
 			<Example>$result = $ship->unloadMarine($marine)</Example>
 		</Function>
-		<Function id="1742" name="buyMarine" description="Purchases a marine and loads them onto this ship. Returns 1 on success.">
+		<Function id="1742" name="buyMarine" namespace="marine" namespaceAlias="buy" description="Purchases a marine and loads them onto this ship. Returns 1 on success.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_SHIP</RefObjectType>
@@ -11269,7 +11269,7 @@
 			</Arguments>
 			<Example>$result = $ship->buyMarine($marineType)</Example>
 		</Function>
-		<Function id="1743" name="hqGetLoadoutsForType" namespace="hq" namespaceAlias="getLoadoutsForType" description="Gets an array of loadout IDs available at the HQ for the specified ship type.">
+		<Function id="1743" name="hqGetLoadoutsForType" namespace="loadout" namespaceAlias="forType" description="Gets an array of loadout IDs available at the HQ for the specified ship type.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11281,7 +11281,7 @@
 			</Arguments>
 			<Example>$loadouts = $hq->hqGetLoadoutsForType(ShipType.M3)</Example>
 		</Function>
-		<Function id="1744" name="hqGetLoadoutName" namespace="hq" namespaceAlias="getLoadoutName" description="Gets the display name of the loadout with the specified ID at the HQ.">
+		<Function id="1744" name="hqGetLoadoutName" namespace="loadout" namespaceAlias="name" description="Gets the display name of the loadout with the specified ID at the HQ.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11293,7 +11293,7 @@
 			</Arguments>
 			<Example>$name = $hq->hqGetLoadoutName($loadoutID)</Example>
 		</Function>
-		<Function id="1745" name="hqGetLoadoutType" namespace="hq" namespaceAlias="getLoadoutType" description="Gets the ship type ware that the loadout with the specified ID applies to.">
+		<Function id="1745" name="hqGetLoadoutType" namespace="loadout" namespaceAlias="type" description="Gets the ship type ware that the loadout with the specified ID applies to.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11305,7 +11305,7 @@
 			</Arguments>
 			<Example>$type = $hq->hqGetLoadoutType($loadoutID)</Example>
 		</Function>
-		<Function id="1746" name="hqGetLoadouts" namespace="hq" namespaceAlias="getLoadouts" description="Gets an array of all loadout IDs currently stored at the HQ.">
+		<Function id="1746" name="hqGetLoadouts" namespace="loadout" namespaceAlias="get" description="Gets an array of all loadout IDs currently stored at the HQ.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11316,7 +11316,7 @@
 			</Arguments>
 			<Example>$loadouts = $hq->hqGetLoadouts()</Example>
 		</Function>
-		<Function id="1747" name="hqGetLoadoutsWithType" namespace="hq" namespaceAlias="getLoadoutsWithType" description="Gets an array of all loadout IDs at the HQ that include their ship type information.">
+		<Function id="1747" name="hqGetLoadoutsWithType" namespace="loadout" namespaceAlias="withType" description="Gets an array of all loadout IDs at the HQ that include their ship type information.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11327,7 +11327,7 @@
 			</Arguments>
 			<Example>$loadouts = $hq->hqGetLoadoutsWithType()</Example>
 		</Function>
-		<Function id="1748" name="hqGetLoadoutWares" namespace="hq" namespaceAlias="getLoadoutWares" description="Gets the ware contents table of the loadout at the specified index and slot.">
+		<Function id="1748" name="hqGetLoadoutWares" namespace="loadout" namespaceAlias="wares" description="Gets the ware contents table of the loadout at the specified index and slot.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11340,7 +11340,7 @@
 			</Arguments>
 			<Example>$wares = $hq->hqGetLoadoutWares($loadoutID, 0)</Example>
 		</Function>
-		<Function id="1749" name="hqApplyLoadout" namespace="hq" namespaceAlias="applyLoadout" description="Applies the specified loadout to a ship at the HQ. Returns a result code.">
+		<Function id="1749" name="hqApplyLoadout" namespace="loadout" namespaceAlias="apply" description="Applies the specified loadout to a ship at the HQ. Returns a result code.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11354,7 +11354,7 @@
 			</Arguments>
 			<Example>$result = $hq->hqApplyLoadout($ship, $loadoutID, 0)</Example>
 		</Function>
-		<Function id="1750" name="hqSaveLoadout" namespace="hq" namespaceAlias="saveLoadout" description="Saves the current equipment of the specified ship as a new named loadout at the HQ. Returns 1 on success.">
+		<Function id="1750" name="hqSaveLoadout" namespace="loadout" namespaceAlias="save" description="Saves the current equipment of the specified ship as a new named loadout at the HQ. Returns 1 on success.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11368,7 +11368,7 @@
 			</Arguments>
 			<Example>$result = $hq->hqSaveLoadout($ship, "My Loadout", 0)</Example>
 		</Function>
-		<Function id="1751" name="hqCreateLoadout" namespace="hq" namespaceAlias="createLoadout" description="Creates a new loadout at the HQ for the specified ship type with the given name and ware table.">
+		<Function id="1751" name="hqCreateLoadout" namespace="loadout" namespaceAlias="create" description="Creates a new loadout at the HQ for the specified ship type with the given name and ware table.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11382,7 +11382,7 @@
 			</Arguments>
 			<Example>$result = $hq->hqCreateLoadout(ShipType.M3, "Custom Loadout", $wareTable)</Example>
 		</Function>
-		<Function id="1752" name="hqRemoveLoadout" namespace="hq" namespaceAlias="removeLoadout" description="Removes the loadout with the specified ID from the HQ.">
+		<Function id="1752" name="hqRemoveLoadout" namespace="loadout" namespaceAlias="remove" description="Removes the loadout with the specified ID from the HQ.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11391,7 +11391,7 @@
 			</Arguments>
 			<Example>$hq->hqRemoveLoadout($loadoutID)</Example>
 		</Function>
-		<Function id="1753" name="hqRemoveAllLoadouts" namespace="hq" namespaceAlias="removeAllLoadouts" description="Removes all loadouts stored at the HQ.">
+		<Function id="1753" name="hqRemoveAllLoadouts" namespace="loadout" namespaceAlias="removeAll" description="Removes all loadouts stored at the HQ.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11399,7 +11399,7 @@
 			</Arguments>
 			<Example>$hq->hqRemoveAllLoadouts()</Example>
 		</Function>
-		<Function id="1754" name="hqCanApplyLoadout" namespace="hq" namespaceAlias="canApplyLoadout" description="Returns true if the specified loadout can currently be applied to the ship at the HQ (checking resources and compatibility).">
+		<Function id="1754" name="hqCanApplyLoadout" namespace="loadout" namespaceAlias="canApply" description="Returns true if the specified loadout can currently be applied to the ship at the HQ (checking resources and compatibility).">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11413,7 +11413,7 @@
 			</Arguments>
 			<Example>if $hq->hqCanApplyLoadout($ship, $loadoutID, 0) { ... }</Example>
 		</Function>
-		<Function id="1755" name="hqGetLoadoutWeapons" namespace="hq" namespaceAlias="getLoadoutWeapons" description="Gets the weapon array for the loadout at the specified ID.">
+		<Function id="1755" name="hqGetLoadoutWeapons" namespace="loadout" namespaceAlias="weapons" description="Gets the weapon array for the loadout at the specified ID.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -11426,7 +11426,7 @@
 			</Arguments>
 			<Example>$weapons = $hq->hqGetLoadoutWeapons($loadoutID)</Example>
 		</Function>
-		<Function id="1756" name="hqSetLoadoutWeapons" namespace="hq" namespaceAlias="setLoadoutWeapons" description="Sets the weapon array for the loadout at the specified ID.">
+		<Function id="1756" name="hqSetLoadoutWeapons" namespace="loadout" namespaceAlias="setWeapons" description="Sets the weapon array for the loadout at the specified ID.">
 			<Arguments>
 				<RefObject>
 					<RefObjectType>DATATYPE_STATION</RefObjectType>
@@ -15804,8 +15804,8 @@
 			</Arguments>
 			<Example>$objects = $station->getStationProductObjects()</Example>
 		</Function>
-		<Function id="2195" name="arrayCreateWithSize" description="Creates a new array with the specified size, pre-filled with up to 8 initial values.">
-			<Arguments>
+		<Function id="2195" name="arrayCreateWithSize" namespace="array" namespaceAlias="createSize" description="Creates a new array with the specified size, pre-filled with up to 8 initial values.">
+			<Arguments allownull="true">
 				<ReturnValue type="return">
 					<ReturnValue>DATATYPE_ARRAY</ReturnValue>
 				</ReturnValue>
@@ -17537,7 +17537,7 @@
 			</Arguments>
 			<Example>arrayAppendArray($myArray, $otherArray)</Example>
 		</Function>
-		<Function id="2366" name="arrayRandom" description="Returns a random element from the array.">
+		<Function id="2366" name="arrayRandom" namespace="array" namespaceAlias="random" description="Returns a random element from the array.">
 			<Arguments>
 				<ReturnValue type="return">
 				</ReturnValue>
@@ -25976,9 +25976,9 @@
 		<Race id="10" code="PlayerRace" name="Player" description="The Main Player race"/>
 		<Race id="11" code="EnemyRace" name="Enemy Race" description="An Enemy Race"/>
 		<Race id="12" code="NeutralRace" name="Neutral Race" description="A Neutral Race"/>
-		<Race id="13" code="FriendRace" name="Friend Race" description="A Friendly Race"/>
-		<Race id="14" code="UnknownRace" name="Unknown Race" description="Unknown"/>
-		<Race id="15" code="SpareRace1" name="Spare Race 1" description=""/>
+		<Race id="13" code="Guilds" name="Friend Race" description="A Friendly Race"/>
+		<Race id="14" code="Other" name="Unknown Race" description="Unknown"/>
+		<Race id="15" code="Privateer" name="Privateer Race" description=""/>
 		<Race id="16" code="SpareRace2" name="Space Race 2" description=""/>
 		<Race id="17" code="ATF" name="ATF" description="AGI Task Force"/>
 		<Race id="18" code="Terran" name="Terran" description="Terrans"/>
@@ -25992,7 +25992,7 @@
 		<Race id="26" code="Dukes" name="Dukes" description="Dukes Buccaneers"/>
 		<Race id="27" code="Darkspace" name="Darkspace" description="Darkspace"/>
 		<Race id="28" code="Industritech" name="Industritech" description="Industritech"/>
-		<Race id="29" code="Corporation1" name="Spare Corporation 1" description=""/>
+		<Race id="29" code="Pioneer" name="Pioneer Race" description="Terran Lost Colony race"/>
 		<Race id="30" code="Corporation2" name="Spare Corporation 2" description=""/>
 	</Races>
 	<CustomEntries>
