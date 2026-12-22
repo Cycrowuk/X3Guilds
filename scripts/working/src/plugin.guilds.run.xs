@@ -1,6 +1,26 @@
 #VERSION 10
 #DESCRIPTION "Guilds: Main run script"
 
+// ---------------------------------------------------------------
+// Debug logging. Uncomment the next line to write progress messages
+// to the player logbook. With it commented out, the DBG calls are
+// removed at compile time and add nothing to the script.
+// ---------------------------------------------------------------
+//#define DEBUG
+
+#ifdef DEBUG
+#define DBG(msg) sendLogSprintf(PlayerLog::Debug, msg, null, null, null, null, null)
+#define DBG1(msg, p1) sendLogSprintf(PlayerLog::Debug, msg, p1, null, null, null, null)
+#define DBG2(msg, p1, p2) sendLogSprintf(PlayerLog::Debug, msg, p1, p2, null, null, null)
+#define DBG3(msg, p1, p2, p3) sendLogSprintf(PlayerLog::Debug, msg, p1, p2, p3, null, null)
+#else
+#define DBG(msg)
+#define DBG1(msg, p1)
+#define DBG2(msg, p1, p2)
+#define DBG3(msg, p1, p2, p3)
+#endif
+
+
 #include "lib/lib.main.universe.xs"
 
 function main(VARBOOLEAN $a.restart "Restarting?")
@@ -19,6 +39,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 
    $pid = script::PID();
    data::set("guilds.run", $pid);
+   DBG1("Guilds: run script started, pid %s", $pid);
 
    $page.id = data::get("pageid.guilds");
 
@@ -30,25 +51,30 @@ function main(VARBOOLEAN $a.restart "Restarting?")
    $guild.time = 2;
 
 // number of main loops between runs of the heavier / spawned jobs (like $guild.time)
-   $time.econ = 3;
-   $time.stock = 5;
-   $time.contested = 3;
+   $time.econ = 10;
+   $time.stock = 10;
+   $time.contested = 5;
    $econ.time = 0;
    $stock.time = 0;
    $contested.time = 0;
 
 // number of guild cycles to wait before (re)starting a HQ / shipyard build
-   $count.hqbuild = 3;
+   $count.hqbuild = 5;
 
    $bounty.array = array::create("bounty", "assassin", null, null, null);
+
+   wait(1000);
 
 // only the instance registered in guilds.run keeps looping, so a duplicate instance ends itself
    while (data::get("guilds.run") == $pid)
    {
+      DBG("Guilds: starting run loop");
+
 // settings/data can be replaced by other scripts, so fetch them every loop
       gosub RefreshData;
       if (!$tSettings || !$tData)
       {
+         DBG("Guilds: settings or data missing, waiting");
          wait(5000);
          continue ;
       }
@@ -56,6 +82,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 // Check for new version of script and restart
       if (checkVersion())
       {
+         DBG("Guilds: new script version found, restarting");
          START this->call("plugin.guilds.run", TRUE);
          return null;
       }
@@ -70,6 +97,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
       if ($guild.time <= 0)
       {
 // process each guild
+         DBG("Guilds: guild cycle");
          gosub DoBountyGuild;
          wait(10);
          gosub DoAssassins;
@@ -90,6 +118,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 // process events
       if ($econ.time <= 0)
       {
+         DBG("Guilds: econ events");
          gosub DoEconEvents;
          wait(10);
          $econ.time = $time.econ;
@@ -98,6 +127,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 
       if ($stock.time <= 0)
       {
+         DBG("Guilds: fill stocks");
          gosub FillStocks;
          wait(10);
          $stock.time = $time.stock;
@@ -117,14 +147,17 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 // only start this every few loops so instances don't pile up
       if ($contested.time <= 0)
       {
+         DBG("Guilds: starting docontested");
          START this->call("plugin.guilds.docontested");
          wait(10);
          $contested.time = $time.contested;
       }
       dec($contested.time);
+
    }
 
-// ==========================
+   // ==========================
+   DBG("Guilds: ending run loop");
    return null;
 
 
@@ -140,9 +173,8 @@ sub RefreshData()
 }
 
 
-/* 
-   Check if the player has SETA on and if it should be resumed
-*/
+//Check if the player has SETA on and if it should be resumed
+
 sub CheckSETA()
 {
    if (PLAYERSHIP->exists())
@@ -430,6 +462,7 @@ sub DoBounties()
    if ($count < $max)
    {
       $max = $tSettings["max.bounty.race"];
+      DBG2("Guilds: %s bounties %s, creating more", $guild, $count);
       this->call("plugin.guilds.createbounty", $max, $guild.table, $bounty.type);
    }
 }
@@ -502,9 +535,11 @@ sub CheckStation()
             if not ($build.count)
                $build.count = 0;
             $build.count = $build.count + 1;
+            DBG3("Guilds: %s build wait %s of %s", $guild, $build.count, $count.hqbuild);
             if ($build.count >= $count.hqbuild)
             {
                $build.count = 0;
+               DBG1("Guilds: starting buildhq for %s", $guild);
                START NULL->call("plugin.guilds.buildhq", $guild, $tHQ, $is.hq);
             }
             $tHQ["build.count"] = $build.count;
@@ -603,6 +638,7 @@ sub CheckEcon()
                         $value = $current.time + $rnd;
                         $a = array::createSize(4, $sector, $ware, $modifier, $value, null, null, null, null);
                         $table[$sector] = $a;
+                        DBG3("Guilds: %s event, sector %s, ware %s", $var, $sector, $ware);
                         $sector->addProductionMod($ware, $modifier, TRUE);
 // add bbs article
                         $bbs.articles = $tData["bbs.articles"];
@@ -748,6 +784,7 @@ sub ExpireTrades()
                $percent = fixedMultiDivide($qty, 100, $max);
                $percent = 100 - $percent;
                $xp = math::linearInterp(0, $xp, 0, 100, $percent);
+               DBG2("Guilds: trade expired, %s xp for %s", $xp, $guild);
                this->call("plugin.guilds.doexp", $xp, $guild, 2000);
             }
             array::remove($array, $i);
@@ -807,6 +844,7 @@ sub DoWormholes()
 
 sub RemoveWormhole()
 {
+   DBG1("Guilds: removing wormhole %s", $wormhole);
    $gate1 = $data[$wormhole][0];
    $gate2 = $data[$wormhole][1];
    if ($gate1->isInActiveSector())
@@ -880,6 +918,7 @@ sub CreateWormhole()
       $gate->showEffect(46);
    $array[1] = $gate;
    array::append($data, $array);
+   DBG2("Guilds: wormhole created, %s to %s", $sector, $dest.sector);
 }
 
 
