@@ -21,6 +21,7 @@
 #endif
 
 
+#include "lib/lib.datahints.xs"
 #include "lib/lib.main.universe.xs"
 
 function main(VARBOOLEAN $a.restart "Restarting?")
@@ -61,7 +62,7 @@ function main(VARBOOLEAN $a.restart "Restarting?")
 // number of guild cycles to wait before (re)starting a HQ / shipyard build
    $count.hqbuild = 5;
 
-   $bounty.array = array::create("bounty", "assassin", null, null, null);
+   $bounty.array = { "bounty", "assassin" };
 
    wait(1000);
 
@@ -240,19 +241,15 @@ sub CheckTrackedBounties()
    $table = $tData["tracked.bounty"];
    if ($table)
    {
-      $next.key = tableNext($table, null);
-      while ($next.key)
+// the table values aren't needed here, only the keys
+#pragma warning disable UnusedVariable
+      forTable($key, $tracked.entry, $table)
+#pragma warning enable UnusedVariable
       {
-         $key = $next.key;
-         $next.key = tableNext($table, $next.key);
-
          $found = FALSE;
 
-         $i = array::size($bounty.array);
-         while ($i)
+         foreach($guild, $bounty.array)
          {
-            dec($i);
-            $guild = $bounty.array[$i];
             $guild.table = null;
             $guild.data = $tData[$guild];
             if ($guild.data)
@@ -285,7 +282,7 @@ sub CheckTrackedBounties()
                            {
                               $ship.name = $ship->getName();
                               $ship->setData("bounty.track", $ship.name);
-                              $text = sprintfReadtext($page.id, 1138, $ship.name, null, null, null, null);
+                              $text = T($page.id, 1138, "\033B%s \(Bounty\)\033X", $ship.name);
                               $ship->setName($text);
                            }
                            $tracked.last = $ship->getData("bounty.track.last");
@@ -431,11 +428,8 @@ sub DoBounties()
    }
 
 // check and remove non existant bounties
-   $key = tableNext($tBounties, null);
-   while ($key)
+   forTable($ship, $table, $tBounties)
    {
-      $ship = $key;
-      $key = tableNext($tBounties, $key);
       if ($ship->exists())
          $ship.owner = $ship->getOwner();
       if not ($ship->exists())
@@ -448,22 +442,17 @@ sub DoBounties()
          if ($pilot->exists())
          {
             if not ($ship->isClass(classes::astronaut))
-            {
-               $table = $tBounties[$ship];
                START $ship->call("plugin.guilds.bounty.move", $table);
-            }
          }
       }
    }
 
 // check if we should create a new bounty
    $count = table::size($tBounties);
-   $max = $tSettings["max.bounty"];
-   if ($count < $max)
+   if ($count < $tSettings["max.bounty"])
    {
-      $max = $tSettings["max.bounty.race"];
       DBG2("Guilds: %s bounties %s, creating more", $guild, $count);
-      this->call("plugin.guilds.createbounty", $max, $guild.table, $bounty.type);
+      this->call("plugin.guilds.createbounty", $tSettings["max.bounty.race"], $guild.table, $bounty.type);
    }
 }
 
@@ -516,8 +505,7 @@ sub CheckStation()
          else
          {
             $current.time = player::getTime();
-            $respawn = $tSettings["hq.respawn"];
-            if ($current.time > ($destroyed + ($respawn * 60)))
+            if ($current.time > $destroyed + $tSettings["hq.respawn"] * 60)
             {
                $hq.sector = $tHQ["sector"];
                $player.sector = PLAYERSHIP->getSector();
@@ -559,17 +547,11 @@ sub CheckEcon()
    $count = 0;
    if ($table)
    {
-      $key = tableNext($table, null);
-      while ($key)
+      forTable($item, $event, $table)
       {
-         $item = $key;
-         $key = tableNext($table, $key);
-
-         $value = $table[$item][3];
-         if ($current.time > $value)
+         if ($current.time > $event[3])
          {
-            $value = $table[$item][1];
-            $item->removeProductionMod($value);
+            $item->removeProductionMod($event[1]);
             tableRemove($table, $item);
          }
       }
@@ -636,53 +618,37 @@ sub CheckEcon()
                         $current.time = player::getTime();
                         $rnd = utils::randomFrom(21600, 43200);
                         $value = $current.time + $rnd;
-                        $a = array::createSize(4, $sector, $ware, $modifier, $value, null, null, null, null);
-                        $table[$sector] = $a;
+                        $table[$sector] = { $sector, $ware, $modifier, $value };
                         DBG3("Guilds: %s event, sector %s, ware %s", $var, $sector, $ware);
                         $sector->addProductionMod($ware, $modifier, TRUE);
 // add bbs article
                         $bbs.articles = $tData["bbs.articles"];
                         if ($bbs.articles)
                         {
-                           $bbs = table::alloc();
+                           $bbs = [ "is.dynamic": TRUE, "sector": $sector, "range": 5, "max": 3, "expire": $value ];
                            $v = sprintf("%s.%s", $var, $sector, null, null, null);
                            $bbs.articles[$v] = $bbs;
-                           $bbs["is.dynamic"] = TRUE;
-                           $bbs["sector"] = $sector;
-                           $bbs["range"] = 5;
-                           $bbs["max"] = 3;
-                           $bbs["expire"] = $value;
-                           $maintype = ware::mainType($ware);
-                           if ($maintype == SubTypes::Energy)
+                           switch (ware::mainType($ware))
                            {
-                              $type = 0;
+                              case SubTypes::Energy:
+                                 $type = 0;
+                                 break;
+                              case SubTypes::Minerals:
+                                 $type = 2;
+                                 break;
+                              default:
+                                 if (utils::random(2))
+                                    $type = 5;
+                                 else
+                                    $type = 7;
+                                 break;
                            }
-                           else if ($maintype == SubTypes::Minerals)
-                           {
-                              $type = 2;
-                           }
-                           else
-                           {
-                              if (utils::random(2))
-                              {
-                                 $type = 5;
-                              }
-                              else
-                              {
-                                 $type = 7;
-                              }
-                           }
-                           $variables = table::alloc();
-                           $text = sprintf("%s", $ware, null, null, null, null);
-                           $variables["$WARE$"] = $text;
+                           $variables = [ "$WARE$": sprintf("%s", $ware, null, null, null, null) ];
+// text 2200 is used for a price rise, 2201 for a price drop
+                           $news.id = 2201;
                            if ($modifier > 100)
-                           {
-                              $text = this->call("plugin.bbs.econnews", 2200, $sector, $type, $variables);
-                           }
-                           else
-                           {
-                              $text = this->call("plugin.bbs.econnews", 2201, $sector, $type, $variables);
-                           }
+                              $news.id = 2200;
+                           $text = this->call("plugin.bbs.econnews", $news.id, $sector, $type, $variables);
                            $bbs["text"] = $text;
                            $text = this->call("plugin.guilds.utils", "getTitle", $text, null);
                            if ($text)
@@ -723,15 +689,12 @@ sub DoEconEvents()
 sub FillStocks()
 {
    $fill.amt = 10;
-   $ware = SS_WARE_OWP_SMALL;
-   $array = galaxyGetAllShipyards($ware, TRUE);
-   gosub FillStockArray;
-   $ware = SS_WARE_OWP_MEDIUM;
-   $array = galaxyGetAllShipyards($ware, TRUE);
-   gosub FillStockArray;
-   $ware = SS_WARE_OWP_LARGE;
-   $array = galaxyGetAllShipyards($ware, TRUE);
-   gosub FillStockArray;
+   $fill.wares = { SS_WARE_OWP_SMALL, SS_WARE_OWP_MEDIUM, SS_WARE_OWP_LARGE };
+   foreach($ware, $fill.wares)
+   {
+      $array = galaxyGetAllShipyards($ware, TRUE);
+      gosub FillStockArray;
+   }
 }
 
 
@@ -740,19 +703,14 @@ sub FillStockArray()
 {
    if ($array)
    {
-      $i = array::size($array);
-      while ($i)
+      foreach($station, $array)
       {
-         dec($i);
-         $station = $array[$i];
          if ($station->tradesWith($ware))
          {
-            $free = $station->getWareFree($ware);
             $amt = $station->getWareCount($ware);
             if ($amt < $fill.amt)
             {
-               $amt = $fill.amt - $amt;
-               $amt = getMaxNumber($amt, $free, null, null, null);
+               $amt = getMaxNumber($fill.amt - $amt, $station->getWareFree($ware), null, null, null);
                $station->addWare($amt, $ware);
             }
          }
@@ -771,8 +729,7 @@ sub ExpireTrades()
       while ($i)
       {
          dec($i);
-         $expire = $array[$i][3];
-         if ($current.time >= $expire)
+         if ($current.time >= $array[$i][3])
          {
             $qty = $array[$i][1];
             $guild = $array[$i][4];
@@ -781,8 +738,7 @@ sub ExpireTrades()
 // no xp if the max is missing (avoids a divide by zero)
             if ($max > 0)
             {
-               $percent = fixedMultiDivide($qty, 100, $max);
-               $percent = 100 - $percent;
+               $percent = 100 - fixedMultiDivide($qty, 100, $max);
                $xp = math::linearInterp(0, $xp, 0, 100, $percent);
                DBG2("Guilds: trade expired, %s xp for %s", $xp, $guild);
                this->call("plugin.guilds.doexp", $xp, $guild, 2000);
@@ -803,8 +759,7 @@ sub DoWormholes()
       $data = $tData["wormholes.reset"];
       if (!$data || $current.time > $data)
       {
-         $time = $current.time + 120;
-         $tData["wormholes.reset"] = $time;
+         $tData["wormholes.reset"] = $current.time + 120;
 
          $data = $tData["wormholes"];
          if not ($data)
@@ -817,8 +772,7 @@ sub DoWormholes()
          while ($i)
          {
             dec($i);
-            $time = $data[$i][3];
-            if ($current.time > $time)
+            if ($current.time > $data[$i][3])
             {
                $wormhole = $i;
                gosub RemoveWormhole;
@@ -870,21 +824,17 @@ sub CreateWormhole()
       endsub;
 
 // leave out the sectors that already have a wormhole (the data holds the gates, so use their sector)
-   $wormhole = array::size($data);
-   while ($wormhole)
+   foreach($wh, $data)
    {
-      dec($wormhole);
-      $gate = $data[$wormhole][0];
+      $gate = $wh[0];
       if ($gate->exists())
       {
-         $sector = $gate->getSector();
-         arrayFindRemove($sector, $array);
+         arrayFindRemove($gate->getSector(), $array);
       }
-      $gate = $data[$wormhole][1];
+      $gate = $wh[1];
       if ($gate->exists())
       {
-         $sector = $gate->getSector();
-         arrayFindRemove($sector, $array);
+         arrayFindRemove($gate->getSector(), $array);
       }
    }
 
@@ -894,30 +844,25 @@ sub CreateWormhole()
    $sector = array::random($array);
    arrayFindRemove($sector, $array);
    $dest.sector = array::random($array);
-   $array = array::alloc(4);
-   $array[2] = $current.time;
-   $time = utils::randomFrom(36000, 108000);
-   $time = $current.time + $time;
-   $array[3] = $time;
    $sec.x = $dest.sector->getSectorX();
    $sec.y = $dest.sector->getSectorY();
    $x = utils::randomFrom(-60000, 60000);
    $y = utils::randomFrom(-6000, 6000);
    $z = utils::randomFrom(-60000, 60000);
-   $gate = create::gate(26, $sector, $x, $y, $z, 4, $sec.x, $sec.y, 5);
-   if ($gate->isInActiveSector())
-      $gate->showEffect(46);
-   $array[0] = $gate;
+   $gate1 = create::gate(26, $sector, $x, $y, $z, 4, $sec.x, $sec.y, 5);
+   if ($gate1->isInActiveSector())
+      $gate1->showEffect(46);
    $sec.x = $sector->getSectorX();
    $sec.y = $sector->getSectorY();
    $x = utils::randomFrom(-60000, 60000);
    $y = utils::randomFrom(-6000, 6000);
    $z = utils::randomFrom(-60000, 60000);
-   $gate = create::gate(26, $dest.sector, $x, $y, $z, 5, $sec.x, $sec.y, 4);
-   if ($gate->isInActiveSector())
-      $gate->showEffect(46);
-   $array[1] = $gate;
-   array::append($data, $array);
+   $gate2 = create::gate(26, $dest.sector, $x, $y, $z, 5, $sec.x, $sec.y, 4);
+   if ($gate2->isInActiveSector())
+      $gate2->showEffect(46);
+// wormhole entry: both gates, the creation time and the time it is removed
+   $entry = { $gate1, $gate2, $current.time, $current.time + utils::randomFrom(36000, 108000) };
+   array::append($data, $entry);
    DBG2("Guilds: wormhole created, %s to %s", $sector, $dest.sector);
 }
 
@@ -938,28 +883,22 @@ sub CreateTasks()
          $table = table::alloc();
          $tData["tasks"] = $table;
       }
-      $next = tableNext($table, null);
-      while ($next)
+      forTable($id, $task.data, $table)
       {
-         $id = $next;
-         $next = tableNext($table, $next);
-         $data = $table[$id][0];
-         if ($data == $guild)
+         if ($task.data[0] == $guild)
          {
             inc($count);
-            $data = $table[$id][11];
-            if ($data < $current.time)
+            if ($task.data[11] < $current.time)
             {
-               $data = $table[$id][5];
-               if ($data == "created")
+               switch ($task.data[5])
                {
-                  $table[$id][5] = "timeout";
-                  $data = $current.time + 600;
-                  $table[$id][11] = $data;
-               }
-               else if ($data == "timeout")
-               {
-                  tableRemove($table, $id);
+                  case "created":
+                     $task.data[5] = "timeout";
+                     $task.data[11] = $current.time + 600;
+                     break;
+                  case "timeout":
+                     tableRemove($table, $id);
+                     break;
                }
             }
          }
@@ -969,30 +908,26 @@ sub CreateTasks()
          $array = null;
          if ($guild == "merc")
          {
-            $array = array::create("attackway", null, null, null, null);
+            $array = { "attackway" };
          }
 
          if ($array)
          {
-            $task = array::random($array);
             $races = getRaceArrayFiltered(TRUE, TRUE, TRUE);
             arrayFindRemove(race::Xenon, $races);
             arrayFindRemove(race::Khaak, $races);
             arrayFindRemove(race::ATF, $races);
-            this->call("plugin.guilds.createtask", $guild, $races, $task, null, null);
+
+// create 1 task, 3 if there are fewer than 40 and 5 if there are fewer than 20
+            $new.tasks = 1;
             if ($count < 40)
-            {
-               $task = array::random($array);
-               this->call("plugin.guilds.createtask", $guild, $races, $task, null, null);
-               $task = array::random($array);
-               this->call("plugin.guilds.createtask", $guild, $races, $task, null, null);
-            }
+               $new.tasks = 3;
             if ($count < 20)
+               $new.tasks = 5;
+            while ($new.tasks)
             {
-               $task = array::random($array);
-               this->call("plugin.guilds.createtask", $guild, $races, $task, null, null);
-               $task = array::random($array);
-               this->call("plugin.guilds.createtask", $guild, $races, $task, null, null);
+               dec($new.tasks);
+               this->call("plugin.guilds.createtask", $guild, $races, array::random($array), null, null);
             }
             wait(100);
          }

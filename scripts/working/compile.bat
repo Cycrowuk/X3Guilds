@@ -1,0 +1,1 @@
+XScriptCompiler --compile src/*.xs --scan_scripts --include src/lib/lib.datahints.xs
